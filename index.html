@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nathee & Techo</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Prompt:wght@300;400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bgm" loop><source src="bg-music.mp3" type="audio/mpeg"></audio>
+    <div class="music-fab" onclick="toggleMusic()"><i class="fas fa-music"></i></div>
+
+    <div id="lock-screen" onclick="unlockApp()">
+        
+        <div class="ios-top-bar">
+            <i class="fas fa-lock"></i>
+        </div>
+
+        <div class="lock-center-content">
+            <div id="iphone-date" class="iphone-date">Monday, 5 November</div>
+            
+            <div id="iphone-clock" class="iphone-clock">12:00</div>
+
+            <div class="timer-widget">
+                <div class="widget-header">Together <i class="fas fa-heart" style="color:#FF5E86; font-size:0.8rem;"></i></div>
+                <div class="timer-grid">
+                    <div><span id="d" class="t-val">0</span><span class="t-unit">days</span></div>
+                    <div><span id="h" class="t-val">00</span><span class="t-unit">hrs</span></div>
+                    <div><span id="m" class="t-val">00</span><span class="t-unit">min</span></div>
+                    <div><span id="s" class="t-val">00</span><span class="t-unit">sec</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tap-hint-area">
+            <div class="flashlight-btn"><i class="fas fa-flashlight"></i></div>
+            <div class="camera-btn"><i class="fas fa-camera"></i></div>
+            <p class="tap-hint">Tap to Open Story</p>
+            <div class="home-bar"></div>
+        </div>
+    </div>
+
+    <div id="app-container">
+
+        <nav id="navbar">
+            <a href="#" onclick="navTo('story')" class="nav-item active-link" id="nav-story"><i class="fas fa-book-open"></i><span>Story</span></a>
+            <a href="#" onclick="navTo('gallery')" class="nav-item" id="nav-gallery"><i class="fas fa-images"></i><span>Gallery</span></a>
+            <a href="#" onclick="navTo('game')" class="nav-item" id="nav-game"><i class="fas fa-gamepad"></i><span>Game</span></a>
+            <a href="#" onclick="lockApp()" class="nav-item lock-btn"><i class="fas fa-lock"></i><span>Lock</span></a>
+        </nav>
+
+        <section id="story" class="active">
+            <div id="letter-overlay" class="letter-overlay">
+                <div class="letter-paper">
+                    <div class="letter-icon">💌</div>
+                    <h3 class="font-cute" style="color:#555;">ถึง... เตโช</h3>
+                    <p style="margin: 15px 0; color: #666; line-height: 1.6;">
+                        "ขอบคุณทุกช่วงเวลาที่ผ่านมานะ<br>
+                        ดีใจที่มีเธอเข้ามาในชีวิต<br>
+                        รักนะครับ ❤️"
+                    </p>
+                    <button class="btn-read" onclick="closeLetter()">เปิดอ่านเรื่องราวของเรา</button>
+                </div>
+            </div>
+
+            <div id="story-content" class="story-content-hidden">
+                <div class="header-transparent">
+                    <h2 class="title" style="color:var(--primary-dark)">Our Story</h2>
+                    <p class="subtitle">เส้นทางความรักของนที & เตโช</p>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="date-badge">18 มีนาคม 2568</span>
+                            <h3 class="font-cute">เจอกันครั้งแรก</h3>
+                            <p class="desc">วันที่โลกเหวี่ยงเรามาเจอกัน...</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="date-badge">ความทรงจำ</span>
+                            <h3 class="font-cute">ช่วงเวลาดีๆ</h3>
+                            <p class="desc">ขอบคุณที่คอยอยู่ข้างๆ กันเสมอนะ</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item special">
+                        <div class="timeline-dot special-dot"></div>
+                        <div class="timeline-card special-card">
+                            <span class="date-badge highlight">05 พฤศจิกายน 2568</span>
+                            <h3 class="font-cute" style="font-size:1.5rem; color:var(--primary);">วันคบกัน ❤️</h3>
+                            <p class="desc">จุดเริ่มต้นของคำว่า "ตลอดไป"</p>
+                            </div>
+                    </div>
+                </div>
+                <div style="height: 100px;"></div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <div class="header">
+                <h2 class="title">Gallery</h2>
+                <p class="subtitle">ประมวลภาพความรัก</p>
+            </div>
+            
+            <div class="gallery-wrapper">
+                <div class="carousel-3d" id="carousel-3d">
+                    <div class="c-item" onclick="selectItem(0)"><img src="https://placehold.co/300x400/FFC6C6/white?text=18+Mar"><div class="c-caption">วันแรก</div></div>
+                    <div class="c-item" onclick="selectItem(1)"><img src="https://placehold.co/300x400/A2D2FF/white?text=Smile"><div class="c-caption">ยิ้มหวาน</div></div>
+                    <div class="c-item" onclick="selectItem(2)"><img src="https://placehold.co/300x400/FAEEE7/594a4e?text=Us"><div class="c-caption">คู่กัน</div></div>
+                    <div class="c-item" onclick="selectItem(3)"><img src="https://placehold.co/300x400/FF8BA7/white?text=05+Nov"><div class="c-caption">วันสำคัญ</div></div>
+                    <div class="c-item" onclick="selectItem(4)"><img src="https://placehold.co/300x400/E85D7B/white?text=Travel"><div class="c-caption">ทริปแรก</div></div>
+                </div>
+            </div>
+
+            <div class="control-hint">
+                <button onclick="prevItem()"><i class="fas fa-chevron-left"></i></button>
+                <span>เลื่อนดูรูป</span>
+                <button onclick="nextItem()"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <section id="game">
+            <div class="game-center-wrapper">
+                <div id="game-level-1" class="game-card">
+                    <div class="game-icon"><i class="fas fa-lock"></i></div>
+                    <h2 class="font-cute">Love Code</h2>
+                    <p class="subtitle">รหัสลับหัวใจ (DDMMYY)</p>
+                    <input type="text" id="passcode" placeholder="------" maxlength="6" inputmode="numeric">
+                    <button class="btn-unlock" onclick="checkPass()">ปลดล็อค</button>
+                    <p id="game-msg-1" class="err-msg"></p>
+                </div>
+                
+                <div id="game-reward" style="display: none;">
+                    <div class="game-card">
+                        <h3 class="font-cute" style="color:var(--primary);">เย้! เก่งมาก 🎉</h3>
+                        <video controls style="width: 100%; border-radius: 10px; margin-top:10px;">
+                            <source src="video.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
